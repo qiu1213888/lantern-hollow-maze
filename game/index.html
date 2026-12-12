@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Hollow — a dusk hedge-maze</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div id="page">
+  <header id="hud" aria-label="Run status">
+    <div class="brand">
+      <span class="brand-lantern" aria-hidden="true"></span>
+      <div>
+        <h1>Lantern Hollow</h1>
+        <p id="level-name">Level 1 · Dusk Gate</p>
+      </div>
+    </div>
+    <div class="hud-chips">
+      <div class="chip"><span class="chip-label">Time</span><strong id="hud-time">00:00</strong></div>
+      <div class="chip"><span class="chip-label">Steps</span><strong id="hud-steps">0</strong></div>
+      <div class="chip"><span class="chip-label">Sun shards</span><strong id="hud-shards">○○○</strong></div>
+      <div class="chip"><span class="chip-label">Exit gate</span><strong id="hud-gate">Gate locked</strong></div>
+    </div>
+  </header>
+
+  <main id="stage">
+    <section id="board-wrap">
+      <canvas id="board" width="892" height="548"
+        aria-label="Lantern Hollow maze. Move Pip the firefly with arrow keys or WASD, or click a cell to walk there. Collect every sun shard to open the EXIT gate."></canvas>
+
+      <div id="overlay-title" class="overlay">
+        <p class="overlay-kicker">A dusk hedge-maze in three hollows</p>
+        <h2>Lantern Hollow</h2>
+        <p class="overlay-story">
+          Pip the firefly is out past bedtime. Gather the
+          <strong>sun shards ◆</strong> hidden in each hedge maze to light the
+          <strong>EXIT gate</strong>, then slip through — three mazes stand
+          between Pip and home.
+        </p>
+        <ul class="overlay-rules">
+          <li><b>Move</b> with arrow keys / WASD, or <b>click a cell</b> and Pip walks the shortest way.</li>
+          <li>The <b>map fills in</b> wherever Pip's lantern has been — watch it grow.</li>
+          <li>Every run is <b>timed and counted</b>: fewer steps, quicker home.</li>
+        </ul>
+        <button id="btn-start" class="big-button" type="button">▶ Start the run</button>
+        <p class="overlay-hint">or press Enter · R restarts a level · M mutes</p>
+      </div>
+
+      <div id="overlay-banner" class="overlay overlay-banner" hidden>
+        <h2 id="banner-title">Gate lit!</h2>
+        <p id="banner-text">On to the next hollow…</p>
+      </div>
+
+      <div id="overlay-win" class="overlay" hidden>
+        <p class="overlay-kicker">Home before full dark</p>
+        <h2>✦ Pip is home! ✦</h2>
+        <p class="overlay-story">All three hollows crossed, every sun shard gathered.</p>
+        <div class="win-stats">
+          <div><span>Total time</span><strong id="win-time">00:00</strong></div>
+          <div><span>Total steps</span><strong id="win-steps">0</strong></div>
+          <div><span>Sun shards</span><strong id="win-shards">10</strong></div>
+          <div><span>Best this session</span><strong id="win-best">—</strong></div>
+        </div>
+        <button id="btn-again" class="big-button" type="button">↻ Play again</button>
+        <p class="overlay-hint">or press Enter for a fresh set of mazes</p>
+      </div>
+    </section>
+
+    <aside id="side" aria-label="Explored map">
+      <div class="side-head">
+        <h3>Explored map</h3>
+        <strong id="map-percent">0%</strong>
+      </div>
+      <canvas id="minimap" width="272" height="206" aria-label="Minimap that fills in as Pip explores"></canvas>
+      <div class="map-bar"><div id="map-bar-fill"></div></div>
+      <ul class="legend">
+        <li><span class="swatch swatch-pip"></span>Pip (you)</li>
+        <li><span class="swatch swatch-shard"></span>Sun shard ◆</li>
+        <li><span class="swatch swatch-exit"></span>EXIT gate</li>
+        <li><span class="swatch swatch-hedge"></span>Hedge wall</li>
+      </ul>
+      <p id="message" role="status" aria-live="polite">Collect every sun shard to light the EXIT gate.</p>
+      <div class="side-buttons">
+        <button id="btn-restart" type="button">↺ Restart level (R)</button>
+        <button id="btn-mute" type="button">🔊 Sound on (M)</button>
+      </div>
+    </aside>
+  </main>
+
+  <footer id="controls">
+    <span><b>←↑↓→ / WASD</b> step</span>
+    <span><b>Click a cell</b> auto-walk shortest route</span>
+    <span><b>R</b> restart level</span>
+    <span><b>M</b> mute</span>
+    <span class="footer-note">Three mazes · 15×11 → 21×15 → 25×19 · shards light the gate</span>
+  </footer>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
